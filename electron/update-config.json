@@ -1,0 +1,10 @@
+{
+  "provider": "github-releases",
+  "githubOwner": "gabrielinocencio9822-pixel",
+  "githubRepo": "football-manager-brasil",
+  "manifestAssetName": "manifest.json",
+  "manifestUrl": "",
+  "channel": "stable",
+  "allowLocalhostTesting": true,
+  "publicKeyPem": ""
+}

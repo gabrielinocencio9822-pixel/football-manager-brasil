@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --ps2-bg: #060a12;
+    --ps2-panel: #0d1524;
+    --ps2-panel-elevated: #121e33;
+    --ps2-border: rgba(148, 163, 184, 0.22);
+    --ps2-rim: rgba(255, 255, 255, 0.08);
+    --ps2-gold: #f59e0b;
+    --ps2-emerald: #10b981;
+    --ps2-cyan: #38bdf8;
+
+    --club-primary: #10b981;
+    --club-secondary: #38bdf8;
+    --club-accent: #34d399;
+    --club-accent-secondary: #fbbf24;
+    --club-accent-soft: rgba(16, 185, 129, 0.14);
+    --club-accent-soft-hover: rgba(16, 185, 129, 0.24);
+    --club-accent-border: rgba(16, 185, 129, 0.45);
+    --club-bg-top: rgba(16, 185, 129, 0.14);
+    --club-bg-side: rgba(56, 189, 248, 0.10);
+    --club-workspace-bg: #080e18;
+    --club-card-bg: #101826;
+    --club-card-header-bg: #0b111c;
+    --club-panel-top: rgba(19, 30, 48, 0.96);
+    --club-panel-bottom: rgba(9, 15, 26, 0.98);
+    --club-panel-border: rgba(148, 163, 184, 0.24);
+    --club-plate-start: rgba(16, 185, 129, 0.22);
+    --club-header-top: #132035;
+    --club-header-bottom: #09101d;
+    --club-header-border: rgba(16, 185, 129, 0.55);
+    --club-btn-top: #10b981;
+    --club-btn-bottom: #059669;
+    --club-btn-border: rgba(110, 231, 183, 0.45);
+    --club-btn-text: #ffffff;
+    --club-btn-glow: rgba(16, 185, 129, 0.28);
+    --club-menu-active-start: #10b981;
+    --club-menu-active-mid: #059669;
+    --club-menu-active-end: #0e1e34;
+    --club-menu-active-border: rgba(251, 191, 36, 0.8);
+    --club-ribbon-start: rgba(6, 20, 48, 0.96);
+    --club-ribbon-mid: rgba(12, 46, 94, 0.95);
+    --club-ribbon-end: rgba(16, 125, 86, 0.92);
+    --club-ribbon-top-border: rgba(251, 191, 36, 0.75);
+    --club-ribbon-bottom-border: rgba(56, 189, 248, 0.45);
+    --club-scroll-thumb: #23334d;
+    --club-scroll-thumb-hover: #365075;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--club-workspace-bg);
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   PS2-Modern Dynamic Club-Themed UI System
+   ========================================================================== */
+
+.ps2-console-bg {
+  background-color: var(--club-workspace-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--club-bg-top), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, var(--club-bg-side), transparent 65%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* Brushed metallic PES 2 PS2 console panel */
+.ps2-panel {
+  background: linear-gradient(168deg, var(--club-panel-top) 0%, var(--club-panel-bottom) 100%);
+  border: 1px solid var(--club-panel-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.56);
+}
+
+.ps2-panel-dark {
+  background: linear-gradient(180deg, var(--club-card-header-bg) 0%, var(--club-workspace-bg) 100%);
+  border: 1px solid var(--club-panel-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Angled PS2 title plate */
+.ps2-plate {
+  background: linear-gradient(90deg, var(--club-plate-start) 0%, var(--club-card-bg) 56%, var(--club-card-header-bg) 100%);
+  border-bottom: 2px solid var(--club-header-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Broadcast header bar */
+.ps2-header-bar {
+  background: linear-gradient(180deg, var(--club-header-top) 0%, var(--club-header-bottom) 100%);
+  border-bottom: 2px solid var(--club-header-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* PES 2 Console Tab & Table Header */
+.ps2-tab {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.25) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: filter 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.ps2-tab:hover {
+  border-color: var(--club-accent-border);
+  filter: brightness(1.12);
+}
+
+.ps2-table-header {
+  background: linear-gradient(180deg, var(--club-header-top) 0%, var(--club-card-header-bg) 100%);
+  border-bottom: 1px solid var(--club-header-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Skewed console menu ribbon item (safe wrapper + inner un-skew) */
+.ps2-menu-btn {
+  position: relative;
+  transform: skewX(-10deg);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+  border: 1px solid var(--club-panel-border);
+  background: linear-gradient(90deg, var(--club-card-bg) 0%, var(--club-card-header-bg) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.ps2-menu-btn:hover,
+.ps2-menu-btn[data-active="true"] {
+  transform: skewX(-10deg) translateX(10px);
+  border-color: var(--club-menu-active-border);
+  background: linear-gradient(90deg, var(--club-menu-active-start) 0%, var(--club-menu-active-mid) 55%, var(--club-menu-active-end) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px var(--club-btn-glow);
+}
+
+.ps2-menu-btn > .ps2-unskew {
+  transform: skewX(10deg);
+}
+
+/* Console angled action buttons */
+.ps2-action-primary {
+  background: linear-gradient(180deg, var(--club-btn-top) 0%, var(--club-btn-bottom) 100%);
+  border: 1px solid var(--club-btn-border);
+  color: var(--club-btn-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 14px var(--club-btn-glow);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.ps2-action-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.ps2-action-primary:active {
+  transform: translateY(0);
+}
+
+.ps2-action-gold {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  color: #090d16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(245, 158, 11, 0.28);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.ps2-action-gold:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+/* Reusable Dynamic Club Utility Classes (preserve exact component spacing/layout) */
+.club-workspace-bg {
+  background-color: var(--club-workspace-bg);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 20% 0%, var(--club-bg-top), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 90% 10%, var(--club-bg-side), transparent 60%);
+}
+
+.club-card {
+  background-color: var(--club-card-bg);
+  border-color: var(--club-panel-border);
+}
+
+.club-card-header {
+  background-color: var(--club-card-header-bg);
+}
+
+.club-text-accent {
+  color: var(--club-accent);
+}
+
+.club-text-secondary {
+  color: var(--club-accent-secondary);
+}
+
+.club-bg-soft {
+  background-color: var(--club-accent-soft);
+}
+
+.club-border-accent {
+  border-color: var(--club-accent-border);
+}
+
+.club-btn-primary {
+  background: linear-gradient(180deg, var(--club-btn-top) 0%, var(--club-btn-bottom) 100%);
+  border: 1px solid var(--club-btn-border);
+  color: var(--club-btn-text);
+  box-shadow: 0 6px 18px var(--club-btn-glow);
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.club-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.club-btn-soft {
+  background-color: var(--club-accent-soft);
+  border-color: var(--club-accent-border);
+  color: var(--club-accent);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.club-btn-soft:hover {
+  background-color: var(--club-accent-soft-hover);
+  color: #ffffff;
+}
+
+.club-pill-active {
+  background-color: var(--club-btn-top);
+  border-color: var(--club-accent-border);
+  color: var(--club-btn-text);
+}
+
+.club-ring-active {
+  box-shadow: 0 0 0 2px var(--club-accent);
+  background-color: var(--club-accent-soft);
+}
+
+.club-hover-border:hover {
+  border-color: var(--club-accent-border);
+}
+
+.club-focus:focus {
+  border-color: var(--club-accent);
+  outline: none;
+}
+
+body.gamepad-active [data-gp-focus="true"] {
+  outline: 2px solid #fbbf24 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--club-accent-soft), 0 0 18px rgba(251, 191, 36, 0.35) !important;
+  position: relative;
+  z-index: 2;
+}
+
+.club-range {
+  accent-color: var(--club-accent);
+}
+
+.club-bar-fill {
+  background-color: var(--club-accent);
+}
+
+/* Subtle diagonal broadcast carbon mesh */
+.ps2-carbon-mesh {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+}
+
+/* Smooth screen transition */
+@keyframes ps2ScreenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ps2-screen-enter {
+  animation: ps2ScreenEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ps2StartPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.02);
+  }
+}
+
+.ps2-start-pulse {
+  animation: ps2StartPulse 1.55s ease-in-out infinite;
+}
+
+@keyframes ps2CoinFlip {
+  0% {
+    transform: translateY(8px) rotateX(0deg) scale(0.95);
+  }
+  25% {
+    transform: translateY(-22px) rotateX(540deg) scale(1.12);
+  }
+  50% {
+    transform: translateY(-30px) rotateX(1080deg) scale(1.16);
+  }
+  75% {
+    transform: translateY(-12px) rotateX(1620deg) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) rotateX(2160deg) scale(1.04);
+  }
+}
+
+.ps2-coin-flip {
+  animation: ps2CoinFlip 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-style: preserve-3d;
+}
+
+.ps2-pes-ribbon {
+  background: linear-gradient(
+    90deg,
+    var(--club-ribbon-start) 0%,
+    var(--club-ribbon-mid) 35%,
+    var(--club-ribbon-end) 72%,
+    var(--club-ribbon-start) 100%
+  );
+  border-top: 2px solid var(--club-ribbon-top-border);
+  border-bottom: 2px solid var(--club-ribbon-bottom-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+}
+
+.ps2-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes introBicycleMotion {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(28px) scale(0.84) rotateZ(-5deg);
+  }
+  45% {
+    opacity: 1;
+    transform: perspective(900px) translateY(-6px) scale(1.03) rotateZ(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) scale(1) rotateZ(0deg);
+  }
+}
+
+@keyframes introBicycleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) rotateZ(-1.1deg) scale(1.015);
+  }
+}
+
+.intro-bicycle-motion {
+  animation:
+    introBicycleMotion 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    introBicycleFloat 4.2s ease-in-out 1.35s infinite;
+}
+
+@keyframes introAuraSpin {
+  0% {
+    transform: rotate(0deg) scale(0.98);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.98);
+  }
+}
+
+.intro-aura-spin {
+  background: conic-gradient(
+    from 0deg,
+    rgba(16, 185, 129, 0.55),
+    rgba(250, 204, 21, 0.72),
+    rgba(56, 189, 248, 0.55),
+    rgba(245, 158, 11, 0.65),
+    rgba(16, 185, 129, 0.55)
+  );
+  filter: blur(18px);
+  will-change: transform;
+  animation: introAuraSpin 8s linear infinite;
+}
+
+@keyframes introLightSweep {
+  0% {
+    transform: translateX(-130%) skewX(-22deg);
+  }
+  45%, 100% {
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+.intro-light-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  animation: introLightSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes introBallGlint {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+}
+
+.intro-ball-glint {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(250, 204, 21, 0.45) 45%, transparent 72%);
+  animation: introBallGlint 1.8s ease-in-out infinite;
+}
+
+@keyframes introTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+    letter-spacing: 0.14em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.04em;
+  }
+}
+
+.intro-title-reveal {
+  animation: introTitleReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps2-screen-enter,
+  .ps2-start-pulse,
+  .ps2-coin-flip,
+  .intro-bicycle-motion,
+  .intro-aura-spin,
+  .intro-light-sweep::after,
+  .intro-ball-glint,
+  .intro-title-reveal {
+    animation: none;
+  }
+  .ps2-menu-btn,
+  .ps2-action-primary,
+  .ps2-action-gold {
+    transition: none;
+  }
+}
+
+/* Subtle tactical scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--club-workspace-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--club-scroll-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--club-scroll-thumb-hover);
+}

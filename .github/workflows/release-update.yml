@@ -1,0 +1,135 @@
+name: Publicar Atualização via GitHub Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão a publicar (ex: 1.0.1). Se vazio, usa package.json'
+        required: false
+        default: ''
+      title:
+        description: 'Título da atualização no jogo'
+        required: false
+        default: ''
+      notes:
+        description: 'Notas separadas por | (pipe)'
+        required: false
+        default: ''
+      include_full_assets:
+        description: 'Incluir todos os escudos e imagens no patch (true/false)'
+        required: false
+        type: boolean
+        default: false
+      build_windows_installer:
+        description: 'Também compilar e anexar instalador Windows (.exe) na Release'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-update-patch:
+    runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.pack.outputs.release_tag }}
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci || npm install
+
+      - name: Compilar build do jogo
+        run: npm run build:offline
+
+      - name: Gerar pacote ZIP leve e manifest.json
+        id: pack
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_NOTES: ${{ inputs.notes }}
+          INPUT_FULL: ${{ inputs.include_full_assets }}
+          SIGNING_PRIVATE_KEY: ${{ secrets.FMB_UPDATE_PRIVATE_KEY }}
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          REPO="${{ github.event.repository.name }}"
+          if [ -n "$INPUT_VERSION" ]; then
+            VER="$INPUT_VERSION"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            VER="${GITHUB_REF_NAME#v}"
+          else
+            VER=$(node -p "require('./package.json').version")
+          fi
+          TAG="v${VER}"
+
+          ARGS=(
+            "--version=${VER}"
+            "--tag=${TAG}"
+            "--github-owner=${OWNER}"
+            "--github-repo=${REPO}"
+          )
+          if [ -n "$INPUT_TITLE" ]; then
+            ARGS+=("--title=${INPUT_TITLE}")
+          fi
+          if [ -n "$INPUT_NOTES" ]; then
+            ARGS+=("--notes=${INPUT_NOTES}")
+          fi
+          if [ "$INPUT_FULL" = "true" ]; then
+            ARGS+=("--full")
+          fi
+          if [ -n "$SIGNING_PRIVATE_KEY" ]; then
+            printf '%s\n' "$SIGNING_PRIVATE_KEY" > /tmp/fmb-private-key.pem
+            ARGS+=("--private-key=/tmp/fmb-private-key.pem")
+          fi
+
+          node scripts/generate-update-patch.mjs "${ARGS[@]}"
+          rm -f /tmp/fmb-private-key.pem
+          echo "release_tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar patch e manifest.json na GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pack.outputs.release_tag }}
+          name: "Football Manager Brasil ${{ steps.pack.outputs.release_tag }}"
+          generate_release_notes: true
+          files: |
+            release/updates/manifest.json
+            release/updates/fmb-patch-*.zip
+
+  publish-windows-installer:
+    needs: publish-update-patch
+    if: ${{ inputs.build_windows_installer == true }}
+    runs-on: windows-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci || npm install
+
+      - name: Gerar instalador Windows (.exe)
+        run: npm run desktop:build:win
+
+      - name: Anexar instalador .exe na GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.publish-update-patch.outputs.release_tag }}
+          files: |
+            release/Football-Manager-Brasil-*.exe
